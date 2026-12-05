@@ -29,7 +29,10 @@ def source_bundle(port_path):
     """Only public research files. Never package raw station observations."""
     files = ["README.md", "DATA_REQUEST.md", "requirements.txt", "analyze.py",
              "data/benchmark-notes.md", "src/wim.py", "src/forecast.py", "tests/test_analysis.py",
-             "site/page.html", "site/chart.js", "site/style.css", "site/highway.jpg", "site/photo-credit.txt"]
+             "site/page.html", "site/chart.js", "site/scene.js", "site/style.css",
+             "site/assets/Barlow-OFL.txt", "site/assets/barlow-condensed.woff",
+             "site/assets/truck.glb", "site/assets/crossing.webp", "site/assets/crossing.json",
+             "site/assets/crossing-poster.webp", "site/render_crossing.py"]
     stream = io.BytesIO()
     with zipfile.ZipFile(stream, "w") as archive:
         for name in files + ["data/oakland.csv"]:
@@ -62,14 +65,26 @@ def main():
                   weeks=[{k: v for k, v in w.items() if k != "groups"} for w in weeks])
     payload = json.dumps(result, allow_nan=False, ensure_ascii=False, indent=2)
     html = (ROOT / "site/page.html").read_text()
+    assets = ROOT / "site/assets"
+    film = json.loads((assets / "crossing.json").read_text())
+    film["image"] = download_url((assets / "crossing.webp").read_bytes(), "image/webp")
+    model_zip = io.BytesIO()
+    with zipfile.ZipFile(model_zip, "w") as archive:
+        archive.writestr(zipfile.ZipInfo("i5-weigh-station.glb"), (assets / "truck.glb").read_bytes(),
+                         compress_type=zipfile.ZIP_DEFLATED)
+    css = (ROOT / "site/style.css").read_text().replace(
+        "@@FONT@@", download_url((assets / "barlow-condensed.woff").read_bytes(), "font/woff"))
     for key, val in {
         "@@PORT_FILE@@": download_url(args.port.read_bytes(), "text/csv"),
         "@@REQUEST_FILE@@": download_url((ROOT / "DATA_REQUEST.md").read_bytes(), "text/plain"),
         "@@METHOD_FILE@@": download_url((ROOT / "README.md").read_bytes(), "text/plain"),
         "@@SOURCE_ZIP@@": download_url(source_bundle(args.port), "application/zip"),
-        "@@STYLE@@": (ROOT / "site/style.css").read_text(),
+        "@@STYLE@@": css,
         "@@SCRIPT@@": (ROOT / "site/chart.js").read_text(),
-        "@@PHOTO@@": base64.b64encode((ROOT / "site/highway.jpg").read_bytes()).decode(),
+        "@@SCENE_JS@@": (ROOT / "site/scene.js").read_text(),
+        "@@POSTER@@": download_url((assets / "crossing-poster.webp").read_bytes(), "image/webp"),
+        "@@FRAMES@@": json.dumps(film, separators=(",", ":")),
+        "@@MODEL_FILE@@": download_url(model_zip.getvalue(), "application/zip"),
         "@@DATA@@": payload.replace("<", r"\u003c"),
     }.items():
         html = html.replace(key, val)

@@ -8,7 +8,7 @@ A public-data research portfolio for investment research and FP&A. The question 
 
 ## View and reproduce
 
-The self-contained [website](dist/index.html) opens directly in a browser. It includes its image, chart code, and public analysis data. To serve it locally, use Python 3.12 on a system with a timezone database.
+The self-contained [website](dist/index.html) opens directly in a browser. It includes the truck crossing, port-release replay, chart, and public analysis data. Scroll across the weigh strip or use the “Move truck” slider. With reduced motion enabled, the crossing advances only on input. To serve it locally, use Python 3.12 on a system with a timezone database.
 
 ```sh
 python3.12 -m venv .venv
@@ -74,4 +74,18 @@ The tests construct temporary artificial observations to exercise DST, gaps, inv
 
 - [Python entry point](analyze.py), [weekly aggregation](src/wim.py), [forecast evaluation](src/forecast.py)
 - [Page template](site/page.html), [chart interactions](site/chart.js), [styles](site/style.css)
-- [Photograph attribution and license](site/photo-credit.txt) · [Data request](DATA_REQUEST.md)
+- [Higgsfield 3D scene](https://higgsfield.ai/3d-jutsu/1587c9d0-d481-4289-a25e-80cd000cbdea) · [Downloadable truck model](site/assets/truck.glb) · [Data request](DATA_REQUEST.md)
+
+## Illustration and investment example
+
+The tractor, trailer, axles, sensors and road are original modeled geometry. Wheel crossings in the scroll study come from the model coordinates. The illustration supplies no readings to the statistical pipeline. The July 2025 replay compares a carry-forward estimate using the June figure with the dated July report. The sensitivity control applies a hypothetical volume change to $20 million of assumed exposed monthly revenue at constant rates and market share. It does not estimate any company’s actual exposure.
+
+The checked-in atlas rebuilds the site without additional software. To regenerate its camera frames from the GLB, use Blender 4.3+ and Python with Pillow. Run these optional commands from the project root.
+
+```sh
+blender -b -P site/render_crossing.py -- render /tmp/freight-crossing
+python site/render_crossing.py assemble /tmp/freight-crossing
+python analyze.py
+```
+
+Display typography uses [Barlow Condensed](https://github.com/google/fonts/tree/main/ofl/barlowcondensed) under the [SIL Open Font License](site/assets/Barlow-OFL.txt). Design review used Damir Sokolovsky’s [Unslop](https://github.com/heydamir/unslop) and Paul Bakaus’s [Impeccable](https://github.com/pbakaus/impeccable).

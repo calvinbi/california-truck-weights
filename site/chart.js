@@ -145,3 +145,46 @@ if(w){
 }
 changeSeries();
 new ResizeObserver(draw).observe(el("graph-box"));
+
+// A dated replay keeps the July observation out of the pre-release view.
+const june = report.port.find(row => row.month === "2025-06");
+const july = report.port.find(row => row.month === "2025-07");
+if (june && july && june.released_on <= "2025-07-29" && july.released_on > "2025-07-29") {
+  el("desk").hidden = false;
+  el("after").textContent = months.format(asDate(july.released_on)).split(" ")[0]
+    + " " + asDate(july.released_on).getUTCDate() + " · Release date";
+  function showRelease(released) {
+    const row = released ? july : june;
+    const difference = july.loaded_import_teu - june.loaded_import_teu;
+    el("before").setAttribute("aria-pressed", String(!released));
+    el("after").setAttribute("aria-pressed", String(released));
+    el("case-value").textContent = number.format(row.loaded_import_teu) + " TEU";
+    el("case-label").textContent = released ? "Reported July imports" : "July estimate using June’s reading";
+    el("case-note").textContent = released
+      ? "Oakland reported " + number.format(Math.abs(difference)) + " " + (difference >= 0 ? "more" : "fewer")
+        + " TEU than the carry-forward estimate. We still need truck records to test whether weight could have narrowed that miss."
+      : "June was the latest dated reading. The baseline carries that figure forward as the estimate for July.";
+    el("case-source").href = row.source_url;
+    el("case-source").textContent = "Source · " + localDate(row.released_on);
+  }
+  el("before").addEventListener("click", () => showRelease(false));
+  el("after").addEventListener("click", () => showRelease(true));
+  showRelease(false);
+} else {
+  const start = document.querySelector(".hero-copy .primary");
+  start.href = "#evidence";
+  start.textContent = "Explore the freight record";
+}
+
+const surprise = el("surprise");
+function reviseRevenue() {
+  const percent = Number(surprise.value);
+  const delta = 20 * percent / 100;
+  const sign = percent < 0 ? "−" : percent > 0 ? "+" : "";
+  el("shock-label").textContent = sign + Math.abs(percent) + "%";
+  el("revenue-change").textContent = sign + "$" + Math.abs(delta).toFixed(1) + "m";
+  surprise.setAttribute("aria-valuetext", el("shock-label").textContent + ", monthly revenue change " + el("revenue-change").textContent);
+}
+surprise.addEventListener("input", reviseRevenue);
+reviseRevenue();
+el("scene-location").textContent = "Interstate 5 · " + report.station + ", CA";
