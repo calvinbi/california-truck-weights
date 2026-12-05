@@ -1,0 +1,375 @@
+{
+  "station": "Lodi",
+  "station_id": "1",
+  "port": [
+    {
+      "month": "2021-01",
+      "released_on": "2021-03-22",
+      "loaded_import_teu": 77403.0,
+      "source_url": "https://www.pmsaship.com/maritime-insights-blog/january2021teus"
+    },
+    {
+      "month": "2021-02",
+      "released_on": "2021-03-15",
+      "loaded_import_teu": 80200.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-welcomes-return-of-import-cargo-surge"
+    },
+    {
+      "month": "2021-03",
+      "released_on": "2021-04-13",
+      "loaded_import_teu": 97538.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-reports-record-cargo-surge-in-march"
+    },
+    {
+      "month": "2021-04",
+      "released_on": "2021-05-13",
+      "loaded_import_teu": 100096.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-passes-milestone-sets-all-time-cargo-record"
+    },
+    {
+      "month": "2021-05",
+      "released_on": "2021-07-22",
+      "loaded_import_teu": 92558.0,
+      "source_url": "https://www.pmsaship.com/maritime-insights-blog/may2021teus"
+    },
+    {
+      "month": "2021-06",
+      "released_on": "2021-08-20",
+      "loaded_import_teu": 95060.0,
+      "source_url": "https://www.pmsaship.com/maritime-insights-blog/june2021teus"
+    },
+    {
+      "month": "2021-07",
+      "released_on": "2021-09-22",
+      "loaded_import_teu": 94745.0,
+      "source_url": "https://www.pmsaship.com/maritime-insights-blog/july2021teus"
+    },
+    {
+      "month": "2021-08",
+      "released_on": "2021-09-17",
+      "loaded_import_teu": 97850.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-import-volume-edged-up-in-august"
+    },
+    {
+      "month": "2021-09",
+      "released_on": "2021-11-24",
+      "loaded_import_teu": 81789.0,
+      "source_url": "https://www.pmsaship.com/maritime-insights-blog/september2021teus"
+    },
+    {
+      "month": "2021-11",
+      "released_on": "2022-01-26",
+      "loaded_import_teu": 83097.0,
+      "source_url": "https://www.pmsaship.com/maritime-insights-blog/november2021teus"
+    },
+    {
+      "month": "2021-12",
+      "released_on": "2022-02-23",
+      "loaded_import_teu": 79055.0,
+      "source_url": "https://www.pmsaship.com/maritime-insights-blog/december2021teus"
+    },
+    {
+      "month": "2022-01",
+      "released_on": "2022-02-23",
+      "loaded_import_teu": 83860.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-import-cargo-still-surging-in-2022"
+    },
+    {
+      "month": "2022-02",
+      "released_on": "2022-04-20",
+      "loaded_import_teu": 85286.0,
+      "source_url": "https://www.pmsaship.com/maritime-insights-blog/february2022teus"
+    },
+    {
+      "month": "2022-04",
+      "released_on": "2022-06-22",
+      "loaded_import_teu": 84303.0,
+      "source_url": "https://www.pmsaship.com/maritime-insights-blog/april2022teus"
+    },
+    {
+      "month": "2022-05",
+      "released_on": "2022-07-05",
+      "loaded_import_teu": 98789.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-may-2022-container-stats"
+    },
+    {
+      "month": "2022-06",
+      "released_on": "2022-07-28",
+      "loaded_import_teu": 95530.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-june-volume-down-1-5-percent-from-prior-year"
+    },
+    {
+      "month": "2022-07",
+      "released_on": "2022-08-17",
+      "loaded_import_teu": 69463.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-july-volume-drops-28-percent-from-july-2021"
+    },
+    {
+      "month": "2022-08",
+      "released_on": "2022-09-23",
+      "loaded_import_teu": 87844.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-august-volume-drops-8-percent-from-august-2021"
+    },
+    {
+      "month": "2022-09",
+      "released_on": "2022-10-28",
+      "loaded_import_teu": 77803.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-september-container-volume-drops"
+    },
+    {
+      "month": "2022-10",
+      "released_on": "2022-11-17",
+      "loaded_import_teu": 79459.0,
+      "source_url": "https://www.portofoakland.com/cargo-volume"
+    },
+    {
+      "month": "2022-11",
+      "released_on": "2022-12-28",
+      "loaded_import_teu": 68646.0,
+      "source_url": "https://gcaptain.com/congestion-eases-as-container-volumes-fall-at-port-of-oakland/"
+    },
+    {
+      "month": "2022-12",
+      "released_on": "2023-01-17",
+      "loaded_import_teu": 65566.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-december-container-volume-continues-overall-decline"
+    },
+    {
+      "month": "2023-02",
+      "released_on": "2023-03-24",
+      "loaded_import_teu": 58073.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-february-container-volume-declined"
+    },
+    {
+      "month": "2023-03",
+      "released_on": "2023-04-21",
+      "loaded_import_teu": 60311.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-march-container-volume-rises"
+    },
+    {
+      "month": "2023-04",
+      "released_on": "2023-05-26",
+      "loaded_import_teu": 70140.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-april-container-volume-climbs-second-month-in-a-row"
+    },
+    {
+      "month": "2023-05",
+      "released_on": "2023-06-22",
+      "loaded_import_teu": 70887.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-loaded-container-volume-up-third-month-in-a-row"
+    },
+    {
+      "month": "2023-06",
+      "released_on": "2023-07-21",
+      "loaded_import_teu": 66295.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-june-container-volume-dips"
+    },
+    {
+      "month": "2023-07",
+      "released_on": "2023-08-23",
+      "loaded_import_teu": 78122.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-july-container-volume-on-the-rise"
+    },
+    {
+      "month": "2023-08",
+      "released_on": "2023-09-21",
+      "loaded_import_teu": 72481.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-august-container-volume-dips"
+    },
+    {
+      "month": "2023-09",
+      "released_on": "2023-10-24",
+      "loaded_import_teu": 74428.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-september-container-volume-holds-steady"
+    },
+    {
+      "month": "2023-10",
+      "released_on": "2023-11-21",
+      "loaded_import_teu": 73281.0,
+      "source_url": "https://www.supplychaindive.com/news/port-of-oakland-cargo-volumes-drop-12-percent-october-2023/700198/"
+    },
+    {
+      "month": "2023-11",
+      "released_on": "2023-12-20",
+      "loaded_import_teu": 71258.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-november-container-volume-dips-slightly"
+    },
+    {
+      "month": "2023-12",
+      "released_on": "2024-01-22",
+      "loaded_import_teu": 76347.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-year-end-container-volume-ends-strong"
+    },
+    {
+      "month": "2024-01",
+      "released_on": "2024-02-26",
+      "loaded_import_teu": 72081.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-january-container-volume-continues-to-rise"
+    },
+    {
+      "month": "2024-02",
+      "released_on": "2024-03-21",
+      "loaded_import_teu": 76734.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-february-container-volume-is-up-again"
+    },
+    {
+      "month": "2024-03",
+      "released_on": "2024-04-24",
+      "loaded_import_teu": 83483.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-march-container-volume-grows"
+    },
+    {
+      "month": "2024-04",
+      "released_on": "2024-05-20",
+      "loaded_import_teu": 75335.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-april-container-volume-continues-growth-trend"
+    },
+    {
+      "month": "2024-05",
+      "released_on": "2024-06-17",
+      "loaded_import_teu": 80039.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-may-2024-container-volume-shows-solid-growth"
+    },
+    {
+      "month": "2024-06",
+      "released_on": "2024-07-17",
+      "loaded_import_teu": 84040.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-june-container-volume-continues-solid-growth"
+    },
+    {
+      "month": "2024-07",
+      "released_on": "2024-08-22",
+      "loaded_import_teu": 80135.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-july-container-volume-registers-consistent-growth"
+    },
+    {
+      "month": "2024-08",
+      "released_on": "2024-09-25",
+      "loaded_import_teu": 83272.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-container-volume-continues-to-grow"
+    },
+    {
+      "month": "2024-09",
+      "released_on": "2024-10-14",
+      "loaded_import_teu": 82180.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-container-volume-continues-to-grow-2"
+    },
+    {
+      "month": "2024-10",
+      "released_on": "2024-11-22",
+      "loaded_import_teu": 81498.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-import-volume-approaches-pre-pandemic-level"
+    },
+    {
+      "month": "2024-11",
+      "released_on": "2024-12-26",
+      "loaded_import_teu": 80580.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-container-volume-on-track-to-finish-year-strong"
+    },
+    {
+      "month": "2024-12",
+      "released_on": "2025-02-20",
+      "loaded_import_teu": 84870.0,
+      "source_url": "https://www.pmsaship.com/maritime-insights-blog/dec2024teusfinal"
+    },
+    {
+      "month": "2025-01",
+      "released_on": "2025-03-19",
+      "loaded_import_teu": 81453.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-container-volume-starts-new-year-with-8-5-increase"
+    },
+    {
+      "month": "2025-02",
+      "released_on": "2025-04-17",
+      "loaded_import_teu": 80582.0,
+      "source_url": "https://www.pmsaship.com/maritime-insights-blog/feb2025teusfinal"
+    },
+    {
+      "month": "2025-03",
+      "released_on": "2025-04-24",
+      "loaded_import_teu": 87896.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-container-volume-grows-7-in-march"
+    },
+    {
+      "month": "2025-04",
+      "released_on": "2025-05-19",
+      "loaded_import_teu": 78965.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-april-container-volume-drops-14-7-vs-march"
+    },
+    {
+      "month": "2025-05",
+      "released_on": "2025-06-12",
+      "loaded_import_teu": 79323.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-container-volume-rises-modestly-in-may"
+    },
+    {
+      "month": "2025-06",
+      "released_on": "2025-07-17",
+      "loaded_import_teu": 70334.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-container-volume-declines-in-june"
+    },
+    {
+      "month": "2025-07",
+      "released_on": "2025-08-19",
+      "loaded_import_teu": 92392.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-container-volume-surges-in-july"
+    },
+    {
+      "month": "2025-08",
+      "released_on": "2025-09-24",
+      "loaded_import_teu": 82245.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-august-container-volumes-hold-steady"
+    },
+    {
+      "month": "2025-09",
+      "released_on": "2025-10-15",
+      "loaded_import_teu": 75716.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-september-cargo-volumes-dip-amid-shifting-trade-patterns"
+    },
+    {
+      "month": "2025-10",
+      "released_on": "2025-11-17",
+      "loaded_import_teu": 82195.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-moves-182879-teus-in-october-as-loaded-cargo-remains-strong"
+    },
+    {
+      "month": "2025-11",
+      "released_on": "2025-12-23",
+      "loaded_import_teu": 73092.0,
+      "source_url": "https://www.portofoakland.com/port-of-oakland-moves-174239-teus-in-november-as-exports-increase"
+    },
+    {
+      "month": "2025-12",
+      "released_on": "2026-02-26",
+      "loaded_import_teu": 74031.0,
+      "source_url": "https://www.pmsaship.com/maritime-insights-blog/december2025teusfinal"
+    }
+  ],
+  "forecast": {
+    "period": [
+      "2025-01",
+      "2025-12"
+    ],
+    "scores": [],
+    "predictions": [],
+    "usable_months": 0,
+    "port_only": {
+      "earlier_known_outcomes": 26,
+      "eligible_holdout_months": [
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ]
+    },
+    "note": "Waiting for the station export. All three forecasts will be scored on the same held-out months. Dated port releases currently qualify for 8 of 12 test months. The test needs 1 additional on-time port reading."
+  },
+  "week_note": null,
+  "audit": {},
+  "lanes_confirmed": false,
+  "weeks": []
+}
