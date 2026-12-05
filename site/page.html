@@ -3,87 +3,31 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Can an I-5 weigh sensor help an analyst estimate Oakland imports before the port reports? An independent freight study by Calvin Bi.">
-  <meta name="theme-color" content="#1c2325">
+  <meta name="theme-color" content="#141413">
   <title>Can California Truck Weights Predict Freight Demand? | Calvin Bi</title>
   <style>@@STYLE@@</style>
 </head>
-<body id="top">
-<a class="skip" href="#evidence">Skip to data</a>
+<body id="top" class="landing">
+<a class="skip" href="#title">Skip to introduction</a>
 <header class="mast"><div class="shell top">
-  <a class="brand" href="#top"><span class="roadmark" aria-hidden="true"></span>Freight Research</a>
-  <nav aria-label="Main navigation"><a href="#evidence">Data</a><a href="#test">Forecasts</a><a href="#methods">Methods</a></nav>
+  <a class="brand" href="#top">Freight Research</a>
+  <a class="author-link" href="https://www.linkedin.com/in/calvinbi/">Calvin Bi</a>
 </div></header>
 <main>
-<div class="crossing-track">
-  <section class="hero" aria-labelledby="title"><div class="shell hero-grid">
+<section class="hero" aria-labelledby="title"><div class="shell">
+  <div class="hero-grid">
+    <h1 id="title">Can California truck weights <span>predict freight demand?</span></h1>
     <div class="hero-copy">
-      <h1 id="title">Can California truck weights predict freight demand?</h1>
-      <p>On July 29, 2025, a freight analyst had June’s import count. Oakland published July’s three weeks later. Could I‑5 weighings improve the volume estimate in between?</p>
-      <a class="primary" href="#desk">Replay a forecast date</a>
-      <div class="author">Independent research by <strong>Calvin Bi</strong></div>
+      <p>A fund analyst has to estimate Oakland’s imports before the port reports. I’m testing whether a week of truck counts and weights from I‑5 near @@STATION@@ can help.</p>
+      <a class="primary" href="research.html">Read the research<span class="action-arrow" aria-hidden="true"></span></a>
     </div>
-    <figure class="instrument" aria-label="Illustrated five-axle truck crossing a weigh-in-motion sensor">
-      <div class="scene-heading"><span id="scene-location">Interstate 5 · Lodi, CA</span><span>WIM illustration</span></div>
-      <div id="viewport">
-        <img id="scene-poster" src="@@POSTER@@" alt="Three-dimensional illustration of a five-axle freight truck over an in-road sensor">
-        <canvas id="truck-scene" aria-hidden="true"></canvas>
-        <script id="crossing-frames" type="application/json">@@FRAMES@@</script>
-      </div>
-      <figcaption>
-        <div class="passage-controls"><label for="passage">Move truck</label><input id="passage" type="range" min="0" max="100" step="1" value="0"></div>
-        <div class="axle-readout"><span class="axle-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><output id="axles" for="passage">0 / 5 axles</output></div>
-      </figcaption>
-      <p class="scene-note">Each axle crosses the strip. Together, the axle loads give the gross weight of one truck.</p>
-    </figure>
-  </div></section>
-</div>
-<div class="statusline"><div class="shell"><strong id="study-status">Station records pending</strong><span id="study-detail">Oakland’s published volumes are available. The truck-weight forecast is untested.</span></div></div>
-<div class="shell content">
-<section id="desk" class="desk section" aria-labelledby="desk-title" hidden>
-  <div class="desk-intro"><h2 id="desk-title">Before Oakland reported July</h2>
-    <p>Put yourself at a freight desk on July 29, 2025. June was the latest port reading. With a few days left in July, what figure would you put in the model?</p>
   </div>
-  <div class="ledger"><div class="date-switch" role="group" aria-label="July 2025 publication replay"><button id="before" aria-pressed="true">July 29 · Forecast date</button><button id="after" aria-pressed="false">Aug 19 · Release date</button></div>
-    <div class="ledger-line"><span id="case-label">Last published volume</span><output id="case-value"></output></div>
-    <p id="case-note" aria-live="polite"></p><a id="case-source">Read the dated source</a>
-  </div>
-</section>
-<section id="evidence" class="section"><div class="section-head"><h2>The freight record</h2><p>Follow the monthly port volumes or inspect the weekly truck series. Gaps mark missing readings.</p></div>
-<div class="chartbox"><div class="chart-control"><div class="tabs" role="group" aria-label="Chart series"><button type="button" data-key="port" aria-pressed="true">Port imports</button><button type="button" data-key="count" aria-pressed="false">Truck count</button><button type="button" data-key="weight" aria-pressed="false">Truck weight</button></div><label class="range">Range <select id="range"><option value="all">All history</option><option value="year">Last 12 months</option></select></label></div>
-<div class="chart-info"><div><h3 id="chart-title">Loaded imports at Oakland</h3><small id="chart-unit">Monthly · twenty-foot equivalent units (TEU)</small></div><div class="reading" aria-live="polite"><b id="value">—</b><small id="when"></small></div></div>
-<div id="graph-box"><svg id="graph" role="img" aria-labelledby="chart-title chart-unit"></svg><div id="empty" hidden></div></div>
-<div class="chart-foot"><label for="cursor" id="cursor-label">Explore observations</label><input type="range" id="cursor" min="0" max="0" value="0" aria-label="Select an observation"><a id="source" href="https://www.oaklandseaport.com/business/facts-figures">Source release</a></div></div>
-
-<aside class="week"><h3 id="week-title">Did heavier trucks mean fewer trips?</h3><div><p id="week-copy">The first check needs two consecutive weeks of Lodi weighings. Truck class, direction and sensor outages can each change the average.</p><div id="diagnostics"></div></div></aside>
-</section>
-<section id="test" class="section"><div class="section-head"><h2>What does weight add?</h2><p>Compare errors on the same months. Weight earns a place only if it improves on the count-only forecast.</p></div>
-<div class="table-wrap"><table><caption class="sr">Forecast errors for each model in twenty-foot equivalent units</caption><thead><tr><th scope="col">Forecast inputs</th><th scope="col">Mean absolute error</th><th scope="col">Root mean squared error</th></tr></thead><tbody>
-<tr><th scope="row">Last port reading</th><td id="mae0">—</td><td id="rmse0">—</td></tr>
-<tr><th scope="row">Last reading + truck count</th><td id="mae1">—</td><td id="rmse1">—</td></tr>
-<tr><th scope="row">Last reading + count + weight</th><td id="mae2">—</td><td id="rmse2">—</td></tr>
-</tbody></table></div><p class="table-note" id="test-note"></p><p class="holdout" id="holdout"></p></section>
-
-<section id="impact" class="section business"><div>
-  <h2>From port volume to revenue</h2>
-  <p>A fund analyst covering a drayage company could use an earlier volume estimate to revisit the part of monthly revenue tied to Oakland pickups.</p>
-  <p>Suppose $20 million of expected revenue moves one-for-one with loaded imports. Change the volume assumption to see the effect, holding rates and market share fixed.</p>
-</div><div class="scenario">
-  <div class="scenario-title">Illustrative revenue sensitivity</div>
-  <div class="slider-label"><label for="surprise">Volume vs. estimate</label><output id="shock-label" for="surprise">+5%</output></div>
-  <input id="surprise" type="range" min="-15" max="15" step="1" value="5">
-  <div class="scenario-axis" aria-hidden="true"><span>−15%</span><span>0</span><span>+15%</span></div>
-  <div class="scenario-result"><span>Change in monthly revenue</span><output id="revenue-change" for="surprise">+$1.0m</output></div>
-  <p>A company’s actual exposure depends on its routes, contracts and customers.</p>
+  <figure class="elevation">
+    <img id="truck-profile" src="@@POSTER@@" width="1720" height="440" alt="Side profile of a red five-axle tractor-trailer, facing right">
+    <figcaption><span id="scene-location">Interstate 5 · @@STATION@@, CA</span><span>Five-axle vehicle illustration</span></figcaption>
+  </figure>
 </div></section>
-<section id="methods" class="section methods"><h2>Methods &amp; sources</h2>
-<details><summary>What does Oakland tell us about demand?</summary><p>Loaded import TEUs measure inbound container activity at a Northern California gateway. A 40-foot container counts as two TEUs. I‑5 also carries domestic freight and agricultural exports, and some port cargo travels by rail or other roads. This measures regional freight activity. A successful forecast would still need a separate financial or trading test.</p><p><a href="https://www.oaklandseaport.com/business/facts-figures">Port of Oakland statistics</a> · <a id="benchmark-file" download="oakland.csv" href="@@PORT_FILE@@">Dated benchmark readings</a></p></details>
-<details><summary>Which trucks and weeks qualify?</summary><p id="station-method"></p><p>We count FHWA classes 5–13 from Monday through Sunday, Pacific time. Gross weight includes the truck, trailer and cargo. The average uses the number of valid weighings. We screen for seven observed days, at least 95% of hours in each reporting lane and 95% valid weights. A passing vehicle indicates activity in an hour. A partial outage can still go undetected.</p><p>The featured week has the largest sum of absolute percentage changes among qualifying adjacent weeks moving in opposite directions. Holding the previous week’s class and direction shares fixed, separately, helps assess whether a changing mix explains the weight difference.</p><p><a href="https://dot.ca.gov/programs/traffic-operations/wim">Caltrans WIM fields</a> · <a href="https://pems.dot.ca.gov/">Public PeMS downloads</a> · <a href="https://dot.ca.gov/-/media/dot-media/programs/traffic-operations/documents/trucks/wim/f0019574-wim10-a11y.pdf">District 10 map</a></p></details>
-<details><summary>How do the forecasts avoid looking ahead?</summary><p>Each estimate is made at the end of the last Tuesday strictly before month-end. It uses the week ending the preceding Sunday and the previous month’s dated port reading. Each sensor week needs evidence it was available by that Tuesday. Missing releases or inputs disqualify the month.</p><p>The baseline repeats the previous port reading. Each additional model fits a correction using only outcomes already published by that forecast date. We require 24 training months before the first test and at least nine comparable months in a fixed 12-month holdout. Errors are reported in TEUs. Root mean squared error gives more weight to large misses.</p><p id="overlap"></p><p><a download="README.md" href="@@METHOD_FILE@@">Reproduce the analysis</a></p></details>
-<details><summary>Data access &amp; 3D model</summary><p>Caltrans documents individual weighings. The current public PeMS traffic download omits gross weight. The project includes the exact fields, dates and alternate I‑5 site for a manual request.</p><p><a download="Caltrans-request.md" href="@@REQUEST_FILE@@">Caltrans data request</a></p><p>The five-axle truck and roadway are an illustrative Higgsfield 3D scene. <a download="i5-weigh-station.zip" href="@@MODEL_FILE@@">Download the 3D model (zipped GLB)</a>.</p></details>
-</section>
-</div></main>
-<footer><div class="shell"><strong>Calvin Bi</strong><a download="california-truck-weights-source.zip" href="@@SOURCE_ZIP@@">Research files</a><a href="https://github.com/calvinbi/california-truck-weights">GitHub</a><a href="https://www.linkedin.com/in/calvinbi/">LinkedIn</a></div></footer>
-<script id="dataset" type="application/json">@@DATA@@</script>
-<script>@@SCRIPT@@</script>
+</main>
+<footer><div class="shell"><strong>Calvin Bi</strong><a href="https://github.com/calvinbi/california-truck-weights">GitHub</a><a href="https://www.linkedin.com/in/calvinbi/">LinkedIn</a></div></footer>
 <script>@@SCENE_JS@@</script>
 </body></html>

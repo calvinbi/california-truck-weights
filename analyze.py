@@ -1,4 +1,4 @@
-"""Build analysis outputs and the standalone portfolio page."""
+"""Build analysis outputs and the two-page portfolio."""
 import argparse
 import base64
 import io
@@ -29,10 +29,10 @@ def source_bundle(port_path):
     """Only public research files. Never package raw station observations."""
     files = ["README.md", "DATA_REQUEST.md", "requirements.txt", "analyze.py",
              "data/benchmark-notes.md", "src/wim.py", "src/forecast.py", "tests/test_analysis.py",
-             "site/page.html", "site/chart.js", "site/scene.js", "site/style.css",
-             "site/assets/Barlow-OFL.txt", "site/assets/barlow-condensed.woff",
-             "site/assets/truck.glb", "site/assets/crossing.webp", "site/assets/crossing.json",
-             "site/assets/crossing-poster.webp", "site/render_crossing.py"]
+             "site/page.html", "site/research.html", "site/chart.js", "site/scene.js", "site/style.css",
+             "site/assets/Instrument-Sans-OFL.txt", "site/assets/instrument-sans.woff",
+             "site/assets/big-shoulders.woff", "site/assets/Big-Shoulders-OFL.txt",
+             "site/assets/truck.glb", "site/assets/truck-profile.webp", "site/render_profile.py"]
     stream = io.BytesIO()
     with zipfile.ZipFile(stream, "w") as archive:
         for name in files + ["data/oakland.csv"]:
@@ -64,17 +64,16 @@ def main():
                   week_note=highlight(weeks), audit=audit, lanes_confirmed=bool(args.lanes),
                   weeks=[{k: v for k, v in w.items() if k != "groups"} for w in weeks])
     payload = json.dumps(result, allow_nan=False, ensure_ascii=False, indent=2)
-    html = (ROOT / "site/page.html").read_text()
     assets = ROOT / "site/assets"
-    film = json.loads((assets / "crossing.json").read_text())
-    film["image"] = download_url((assets / "crossing.webp").read_bytes(), "image/webp")
     model_zip = io.BytesIO()
     with zipfile.ZipFile(model_zip, "w") as archive:
         archive.writestr(zipfile.ZipInfo("i5-weigh-station.glb"), (assets / "truck.glb").read_bytes(),
                          compress_type=zipfile.ZIP_DEFLATED)
-    css = (ROOT / "site/style.css").read_text().replace(
-        "@@FONT@@", download_url((assets / "barlow-condensed.woff").read_bytes(), "font/woff"))
-    for key, val in {
+    css = (ROOT / "site/style.css").read_text()
+    for marker, filename in (("@@FONT@@", "instrument-sans"), ("@@DISPLAY@@", "big-shoulders")):
+        css = css.replace(marker, download_url((assets / (filename + ".woff")).read_bytes(), "font/woff"))
+    replacements = {
+        "@@STATION@@": STATIONS[args.station],
         "@@PORT_FILE@@": download_url(args.port.read_bytes(), "text/csv"),
         "@@REQUEST_FILE@@": download_url((ROOT / "DATA_REQUEST.md").read_bytes(), "text/plain"),
         "@@METHOD_FILE@@": download_url((ROOT / "README.md").read_bytes(), "text/plain"),
@@ -82,14 +81,16 @@ def main():
         "@@STYLE@@": css,
         "@@SCRIPT@@": (ROOT / "site/chart.js").read_text(),
         "@@SCENE_JS@@": (ROOT / "site/scene.js").read_text(),
-        "@@POSTER@@": download_url((assets / "crossing-poster.webp").read_bytes(), "image/webp"),
-        "@@FRAMES@@": json.dumps(film, separators=(",", ":")),
+        "@@POSTER@@": download_url((assets / "truck-profile.webp").read_bytes(), "image/webp"),
         "@@MODEL_FILE@@": download_url(model_zip.getvalue(), "application/zip"),
         "@@DATA@@": payload.replace("<", r"\u003c"),
-    }.items():
-        html = html.replace(key, val)
+    }
+    for template, filename in (("page.html", "index.html"), ("research.html", "research.html")):
+        html = (ROOT / "site" / template).read_text()
+        for marker, value in replacements.items():
+            html = html.replace(marker, value)
+        write_file(args.output / filename, html)
     write_file(args.output / "analysis.json", payload + "\n")
-    write_file(args.output / "index.html", html)
     print(f"{len(port)} dated port readings | {len(weeks)} calendar weeks | {len(test['predictions'])} held-out predictions")
     print(test["note"])
 

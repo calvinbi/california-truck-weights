@@ -25,19 +25,18 @@ function dateLabel(row) {
 }
 function selectPoint(index) {
   selected = index;
-  el("cursor").value = index;
+  el("observation").value = String(index);
   const r = rows[index];
   if (!r) return;
   el("value").textContent = r.value === null ? "—" : number.format(r.value);
   el("when").textContent = dateLabel(r);
-  el("cursor").setAttribute("aria-valuetext",dateLabel(r)+", "+(r.value === null ? "missing" : number.format(r.value)));
   el("source").href = r.source || "https://dot.ca.gov/programs/traffic-operations/wim";
   el("source").textContent = r.release ? "Published "+localDate(r.release) : "WIM source";
   document.querySelectorAll(".cursor-mark").forEach(n => n.remove());
   if (positions[index]) {
     const [x,y] = positions[index];
     svgNode("line",{x1:x,x2:x,y1:12,y2:el("graph-box").clientHeight-30,stroke:"#80918d","stroke-dasharray":"3 4",class:"cursor-mark"});
-    if (y !== null) svgNode("circle",{cx:x,cy:y,r:5,fill:"#af481f",stroke:"white","stroke-width":2,class:"cursor-mark"});
+    if (y !== null) svgNode("circle",{cx:x,cy:y,r:5,fill:"#ff474e",stroke:"white","stroke-width":2,class:"cursor-mark"});
   }
 }
 function draw() {
@@ -51,7 +50,7 @@ function draw() {
   const values = rows.map(r=>r.value).filter(v=>v !== null);
   const empty = values.length === 0;
   el("empty").hidden = !empty;
-  el("cursor").disabled = empty;
+  el("observation").disabled = empty;
   el("range").disabled = !report.weeks.length && key !== "port";
   if (empty) {
     el("empty").textContent = key === "port" ? "No dated port observations in this range." : (report.weeks.length ? "No valid readings in this range." : "Waiting for the "+report.station+" station export.");
@@ -69,8 +68,8 @@ function draw() {
   const x = t => pad.left + (t1 === t0 ? .5 : (t-t0)/(t1-t0))*(width-pad.left-pad.right);
   const y = v => height-pad.bottom - (v-floor)/(ceil-floor)*(height-pad.bottom-pad.top);
   for(let v=floor;v<=ceil+step*.01;v+=step){
-    svgNode("line",{x1:pad.left,x2:width-pad.right,y1:y(v),y2:y(v),stroke:"#dce3df"});
-    svgNode("text",{x:pad.left-7,y:y(v)+4,fill:"#4d6266","text-anchor":"end","font-size":12},v>=1000?(+(v/1000).toFixed(2))+"k":number.format(v));
+    svgNode("line",{x1:pad.left,x2:width-pad.right,y1:y(v),y2:y(v),stroke:"#373739"});
+    svgNode("text",{x:pad.left-7,y:y(v)+4,fill:"#b9b9ba","text-anchor":"end","font-size":12},v>=1000?(+(v/1000).toFixed(2))+"k":number.format(v));
   }
   let path = "", previous = null;
   for(const row of rows){
@@ -79,15 +78,15 @@ function draw() {
     if (yy !== null) {
       const gap = previous === null || t-previous > (key==="port"?32:8)*86400000;
       path += (gap?" M ":" L ")+xx+" "+yy;
-      svgNode("circle",{cx:xx,cy:yy,r:rows.length>70?1.6:2.6,fill:"#08645f"});
+      svgNode("circle",{cx:xx,cy:yy,r:rows.length>70?1.6:2.6,fill:"#e9e9e7"});
     }
     previous = yy === null ? null : t;
   }
-  svgNode("path",{d:path,fill:"none",stroke:"#08645f","stroke-width":2.5,"stroke-linejoin":"round"});
+  svgNode("path",{d:path,fill:"none",stroke:"#e9e9e7","stroke-width":2.5,"stroke-linejoin":"round"});
   const labels = Math.min(rows.length, width < 490 ? 3 : 6);
   for(let i=0;i<labels;i++){
     const idx = labels===1 ? 0 : Math.round(i*(rows.length-1)/(labels-1));
-    svgNode("text",{x:positions[idx][0],y:height-7,fill:"#4d6266","font-size":12,"text-anchor":i===0?"start":i===labels-1?"end":"middle"},months.format(asDate(rows[idx].date)));
+    svgNode("text",{x:positions[idx][0],y:height-7,fill:"#b9b9ba","font-size":12,"text-anchor":i===0?"start":i===labels-1?"end":"middle"},months.format(asDate(rows[idx].date)));
   }
   selectPoint(selected);
 }
@@ -99,7 +98,8 @@ function changeSeries() {
     rows = rows.filter(r=>asDate(r.date)>cutoff);
   }
   selected = Math.max(0,rows.length-1);
-  el("cursor").max = selected;
+  const options = rows.map((row, index) => new Option(dateLabel(row), String(index)));
+  el("observation").replaceChildren(...options);
   draw();
 }
 document.querySelectorAll("[data-key]").forEach(button=>button.addEventListener("click",()=>{
@@ -107,7 +107,7 @@ document.querySelectorAll("[data-key]").forEach(button=>button.addEventListener(
   document.querySelectorAll("[data-key]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
   changeSeries();
 }));
-el("cursor").addEventListener("input",e=>selectPoint(Number(e.target.value)));
+el("observation").addEventListener("change", e => selectPoint(Number(e.target.value)));
 el("range").addEventListener("change",changeSeries);
 function pointer(e){
   if (!positions.length) return;
@@ -170,21 +170,4 @@ if (june && july && june.released_on <= "2025-07-29" && july.released_on > "2025
   el("before").addEventListener("click", () => showRelease(false));
   el("after").addEventListener("click", () => showRelease(true));
   showRelease(false);
-} else {
-  const start = document.querySelector(".hero-copy .primary");
-  start.href = "#evidence";
-  start.textContent = "Explore the freight record";
 }
-
-const surprise = el("surprise");
-function reviseRevenue() {
-  const percent = Number(surprise.value);
-  const delta = 20 * percent / 100;
-  const sign = percent < 0 ? "−" : percent > 0 ? "+" : "";
-  el("shock-label").textContent = sign + Math.abs(percent) + "%";
-  el("revenue-change").textContent = sign + "$" + Math.abs(delta).toFixed(1) + "m";
-  surprise.setAttribute("aria-valuetext", el("shock-label").textContent + ", monthly revenue change " + el("revenue-change").textContent);
-}
-surprise.addEventListener("input", reviseRevenue);
-reviseRevenue();
-el("scene-location").textContent = "Interstate 5 · " + report.station + ", CA";
